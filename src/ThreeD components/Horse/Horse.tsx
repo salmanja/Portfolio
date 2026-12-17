@@ -4,7 +4,7 @@ import type { Group } from "three";
 import type { HorseProps } from "../../Types/types";
 
 const Horse = forwardRef<Group, HorseProps>(({ isMoving }, ref) => {
-  const { scene, animations } = useGLTF("./models/anim-horse.glb");
+  const { scene, animations } = useGLTF("/models/anim-horse.glb");
   const { actions } = useAnimations(animations, scene);
 
   useEffect(() => {

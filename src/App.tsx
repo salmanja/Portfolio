@@ -11,7 +11,8 @@ import type { PanelType } from "./UI components/Drawer/PanelContainer";
 import ProximityTrigger from "./Logic/ProximityTrigger";
 import HorseController from "./Logic/HorseController";
 import CameraController from "./Logic/CameraController";
-import ForestModel from "./ThreeD components/Enviroment/Forest";
+// import ForestModel from "./ThreeD components/Enviroment/Forest";
+import StableModel from "./ThreeD components/Enviroment/Stable";
 import { ThemeProvider } from "@mui/material/styles";
 import { theme } from "./theme/theme";
 import { Analytics } from "@vercel/analytics/react";
@@ -79,7 +80,8 @@ function App() {
             <OrbitControls enabled={false} />
 
             <Suspense fallback={null}>
-              <ForestModel />
+              {/* <ForestModel /> */}
+              <StableModel/>
               <Horse ref={horseRef} isMoving={isMoving} />
               <HorseController keys={pressedKeysRefs} horseRef={horseRef} />
               <ProximityTrigger
