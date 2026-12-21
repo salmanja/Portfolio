@@ -11,7 +11,6 @@ import type { PanelType } from "./UI components/Drawer/PanelContainer";
 import ProximityTrigger from "./Logic/ProximityTrigger";
 import HorseController from "./Logic/HorseController";
 import CameraController from "./Logic/CameraController";
-// import ForestModel from "./ThreeD components/Enviroment/Forest";
 import StableModel from "./ThreeD components/Enviroment/Stable";
 import { ThemeProvider } from "@mui/material/styles";
 import { theme } from "./theme/theme";
@@ -109,8 +108,6 @@ function App() {
               decay={2}
               color="#fff1dc"
             />
-            {/* <ambientLight intensity={0.3} />
-            <directionalLight position={[1, 5, 7]} intensity={1} /> */}
           </ScrollControls>
         </Canvas>
       </ThemeProvider>
