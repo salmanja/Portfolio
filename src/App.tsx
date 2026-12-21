@@ -74,14 +74,14 @@ function App() {
           isActivePanel={isActivePanel}
         />
 
-        <Canvas dpr={[1,1.5]}>
+        <Canvas dpr={[1, 1.5]}>
           {/* <Perf position="top-right"/> */}
           <ScrollControls pages={4} damping={0.1}>
             <OrbitControls enabled={false} />
 
             <Suspense fallback={null}>
               {/* <ForestModel /> */}
-              <StableModel/>
+              <StableModel />
               <Horse ref={horseRef} isMoving={isMoving} />
               <HorseController keys={pressedKeysRefs} horseRef={horseRef} />
               <ProximityTrigger
@@ -92,8 +92,25 @@ function App() {
               <CameraController horseRef={horseRef} />
             </Suspense>
 
-            <ambientLight intensity={0.3} />
-            <directionalLight position={[10, 10, 5]} intensity={1} />
+            <hemisphereLight args={["#fff1dc", "#75604b", 1.5]} />
+
+            <pointLight
+              position={[0, 7, -5]}
+              intensity={80}
+              distance={22}
+              decay={2}
+              color="#fff1dc"
+            />
+
+            <pointLight
+              position={[0, 7,5]}
+              intensity={80}
+              distance={22}
+              decay={2}
+              color="#fff1dc"
+            />
+            {/* <ambientLight intensity={0.3} />
+            <directionalLight position={[1, 5, 7]} intensity={1} /> */}
           </ScrollControls>
         </Canvas>
       </ThemeProvider>
