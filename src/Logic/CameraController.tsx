@@ -7,7 +7,7 @@ export default function CameraController({ horseRef }: CameraControllerProps) {
     const horse = horseRef.current?.position;
     if (!horse) return;
 
-    easing.damp3(state.camera.position, [horse.x, 4, 14], 0.25, delta);
+    easing.damp3(state.camera.position, [horse.x, 2, 8], 0.25, delta);
     state.camera.lookAt(horse.x, -1, -8);
   });
 
