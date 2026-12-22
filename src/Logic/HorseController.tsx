@@ -12,21 +12,29 @@ export default function HorseController({
 
     const speed = 3.5 * delta;
 
+    let nextX = horsePosition.x;
+    let nextZ = horsePosition.z;
+
     if (keys.current.has("ArrowUp")) {
-      horsePosition.z -= speed;
+      nextZ -= speed;
       horseRotation.y = Math.PI;
     }
     if (keys.current.has("ArrowDown")) {
-      horsePosition.z += speed;
+      nextZ += speed;
       horseRotation.y = 2 * Math.PI;
     }
     if (keys.current.has("ArrowLeft")) {
-      horsePosition.x -= speed;
+      nextX -= speed;
       horseRotation.y = (3 * Math.PI) / 2; 
     }
     if (keys.current.has("ArrowRight")) {
-      horsePosition.x += speed;
+      nextX += speed;
       horseRotation.y = Math.PI / 2;
+    }
+
+    if ( nextZ > -8 && nextZ < 9.57 && nextX > -9.8 && nextX < 9.8) {
+      horsePosition.x = nextX;
+      horsePosition.z = nextZ;
     }
   });
 
