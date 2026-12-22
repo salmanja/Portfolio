@@ -14,7 +14,7 @@ const Horse = forwardRef<Group, HorseProps>(({ isMoving }, ref) => {
     if (!walkAction || !idleAction) return;
 
     if (isMoving) {
-      walkAction.reset().setEffectiveTimeScale(0.5).setEffectiveWeight(1).fadeIn(0.2).play();
+      walkAction.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(0.2).play();
       idleAction.fadeOut(0.2).stop();
     } else {
       idleAction.reset().fadeIn(0.2).setEffectiveTimeScale(0.5).play();
