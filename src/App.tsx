@@ -12,6 +12,8 @@ import ProximityTrigger from "./Logic/ProximityTrigger";
 import HorseController from "./Logic/HorseController";
 import CameraController from "./Logic/CameraController";
 import StableModel from "./ThreeD components/Enviroment/Stable";
+import WheeelbarrowModel from "./ThreeD components/Enviroment/Wheelbarrow";
+import HayBalesModel from "./ThreeD components/Enviroment/HayBales";
 import { ThemeProvider } from "@mui/material/styles";
 import { theme } from "./theme/theme";
 import { Analytics } from "@vercel/analytics/react";
@@ -82,6 +84,8 @@ function App() {
               {/* <ForestModel /> */}
               <StableModel />
               <Horse ref={horseRef} isMoving={isMoving} />
+              <WheeelbarrowModel />
+              <HayBalesModel />
               <HorseController keys={pressedKeysRefs} horseRef={horseRef} />
               <ProximityTrigger
                 horseRef={horseRef}
