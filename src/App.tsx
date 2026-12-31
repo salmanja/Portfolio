@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 // import { Perf } from "r3f-perf";
 import { Suspense, useEffect, useState, useRef } from "react";
 import { OrbitControls, ScrollControls } from "@react-three/drei";
-import { Group } from "three";
+import { Group, Box3 } from "three";
 import PanelContainer from "./UI components/Drawer/PanelContainer";
 import NavigationMap from "./UI components/NavigationMap/NavigationMap";
 import Horse from "./ThreeD components/Horse/Horse";
@@ -31,6 +31,13 @@ function App() {
   const [isMoving, setIsMoving] = useState(false);
   const horseRef = useRef<Group>(null);
   const pressedKeysRefs = useRef<Set<string>>(new Set());
+  
+  const hayBoxRef = useRef<Box3 | null>(null);
+  const wheelbarrowBoxRef = useRef<Box3 | null>(null);
+
+  const setBoundaryBox = (targetRef: React.RefObject<Box3 | null>, box: Box3) => {
+    targetRef.current = box;
+  }
 
   useEffect(() => {
     let timeoutId: number;
@@ -84,9 +91,18 @@ function App() {
               {/* <ForestModel /> */}
               <StableModel />
               <Horse ref={horseRef} isMoving={isMoving} />
-              <WheeelbarrowModel />
-              <HayBalesModel />
-              <HorseController keys={pressedKeysRefs} horseRef={horseRef} />
+              <WheeelbarrowModel
+                onBoxUpdate={(box) => setBoundaryBox(wheelbarrowBoxRef, box)}
+              />
+              <HayBalesModel
+                onBoxUpdate={(box) => setBoundaryBox(hayBoxRef, box)}
+              />
+              <HorseController
+                keys={pressedKeysRefs}
+                horseRef={horseRef}
+                hayBoxRef={hayBoxRef}
+                wheelbarrowBoxRef={wheelbarrowBoxRef}
+              />
               <ProximityTrigger
                 horseRef={horseRef}
                 stops={stops}
@@ -106,7 +122,7 @@ function App() {
             />
 
             <pointLight
-              position={[0, 7,5]}
+              position={[0, 7, 5]}
               intensity={80}
               distance={22}
               decay={2}

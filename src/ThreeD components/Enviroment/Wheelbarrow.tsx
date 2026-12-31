@@ -2,7 +2,11 @@ import { useGLTF } from "@react-three/drei";
 import { useRef, useEffect } from "react";
 import { Group, Box3 } from "three";
 
-export default function WheelbarrowModel(){
+type WheelbarrowProps = {
+    onBoxUpdate: (box:Box3) =>void;
+}
+
+export default function WheelbarrowModel({onBoxUpdate}: WheelbarrowProps){
     const { scene } = useGLTF("/environment/wheelbarrow.glb");
 
      const groupRef = useRef<Group>(null);
@@ -11,7 +15,7 @@ export default function WheelbarrowModel(){
         if(!groupRef.current) return;
         
         const wheelbarrowBox = new Box3().setFromObject(groupRef.current);
-        console.log("wheelbarrow box: ", wheelbarrowBox);
+        onBoxUpdate(wheelbarrowBox);
      })
 
     return (

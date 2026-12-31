@@ -1,4 +1,4 @@
-import type { Group } from "three";
+import type { Group, Box3 } from "three";
 import type {PanelType} from "../UI components/Drawer/PanelContainer";
 
 export interface PanelContainerProps {
@@ -22,6 +22,8 @@ export interface ProximityTriggerProps {
 export interface HorseControllerProps {
   keys: React.RefObject<Set<string>>;
   horseRef: React.RefObject<Group | null>;
+  hayBoxRef: React.RefObject<Box3 | null>;
+  wheelbarrowBoxRef: React.RefObject<Box3 | null>;
 }
 export interface CameraControllerProps {
   horseRef: React.RefObject<Group | null>;

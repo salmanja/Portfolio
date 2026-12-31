@@ -1,6 +1,6 @@
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { forwardRef, useEffect, useLayoutEffect} from "react";
-import { Group, Box3 } from "three";
+import { Group } from "three";
 import type { HorseProps } from "../../Types/types";
 
 const Horse = forwardRef<Group, HorseProps>(({ isMoving }, ref) => {
@@ -31,14 +31,6 @@ const Horse = forwardRef<Group, HorseProps>(({ isMoving }, ref) => {
       walkAction.fadeOut(0.2).stop();
     };
   }, [isMoving, actions]);
-
-  useEffect(() => {
-    if (typeof ref === "function") return;
-    if (!ref || !ref.current) return;
-
-    const horseBox = new Box3().setFromObject(ref.current);
-    console.log("horse box: ", horseBox);
-  });
 
   useLayoutEffect(() => {
     if (typeof ref === "function") return;

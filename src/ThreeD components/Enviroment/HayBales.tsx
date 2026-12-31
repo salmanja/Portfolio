@@ -2,7 +2,11 @@ import { useGLTF } from "@react-three/drei";
 import { useRef, useEffect } from "react";
 import { Group, Box3 } from "three";
 
-export default function HayBalesModel() {
+type HayBalesProps ={
+    onBoxUpdate: (box:Box3) =>void;
+}
+
+export default function HayBalesModel({onBoxUpdate}: HayBalesProps) {
   const { scene } = useGLTF("/environment/hay_bales.glb");
 
   const groupRef = useRef<Group>(null);
@@ -11,7 +15,7 @@ export default function HayBalesModel() {
     if(!groupRef.current) return;
 
     const hayBox = new Box3().setFromObject(groupRef.current);
-    console.log("hay box: ", hayBox);
+    onBoxUpdate(hayBox);
   }, []);
 
   return (
